@@ -155,11 +155,11 @@ AC-06.01 pada tabel di atas memverifikasi notifikasi. AC-06.02 memakai aksi yang
 Berdasarkan teknik pengujian **ISTQB** (ref: Bab 5 §5.3.4), setiap AC yang melibatkan input data HARUS mempertimbangkan:
 
 **1. Equivalence Partitioning (EP):**
-- Definisikan rentang input **valid** dan **invalid** secara jelas
+- Definisikan rentang input **valid** dan **invalid**
 - Contoh: Usia valid = 18-65 tahun → Partisi: valid (25), invalid bawah (15), invalid atas (70)
 
 **2. Boundary Value Analysis (BVA):**
-- Sebutkan **nilai batas** secara eksplisit (minimum, maksimum)
+- Sebutkan **nilai batas** (minimum, maksimum)
 - Buat AC terpisah untuk: tepat di batas bawah, tepat di batas atas, di bawah batas, di atas batas
 - Contoh: Saldo minimum Rp 50.000 → AC untuk: 49.999 (gagal), 50.000 (berhasil), 50.001 (berhasil)
 
@@ -176,7 +176,7 @@ Berdasarkan teknik pengujian **ISTQB** (ref: Bab 5 §5.3.4), setiap AC yang meli
 
 #### **Anti-Pattern: Kondisi/Hasil di WHEN (HARUS DIHINDARI)**
 
-Berikut adalah pola yang **SALAH** dan cara memperbaikinya:
+Pola yang **SALAH** dan cara memperbaikinya:
 
 **SALAH - Kondisi/hasil sistem di WHEN:**
 ```
@@ -246,14 +246,14 @@ THEN: Tabel menampilkan 1 baris data baru di urutan teratas
 
 **DILARANG** menggunakan `OR` di kolom WHEN, karena QA tidak tahu aksi mana yang diuji. Jika ada aksi alternatif yang menghasilkan THEN yang sama, **WAJIB** dipecah menjadi AC terpisah.
 
-**SALAH — OR di WHEN:**
+**SALAH, OR di WHEN:**
 ```
 WHEN: Saya mengklik tombol "Batal" di modal
       OR saya mengklik area di luar modal (overlay)
 THEN: Modal tertutup
 ```
 
-**BENAR — Dipecah menjadi 2 AC terpisah:**
+**BENAR, dipecah menjadi 2 AC terpisah:**
 
 **AC-XX.03: Membatalkan via tombol Batal**
 ```
@@ -281,11 +281,11 @@ THEN: Modal tertutup
 
 ---
 
-#### **Tahap 4: MRTM — Master Requirement Test Matrix (Aturan Anti-Bloated AC)**
+#### **Tahap 4: Master Requirement Test Matrix (MRTM) dan Aturan Anti-Bloated AC**
 
 ##### **Prinsip Utama: "The Table IS the AC"**
 
-**DILARANG** membengkakkan deskripsi Acceptance Criteria (Bloated AC) dengan paragraf skenario "Jika x maka y" beruntun bilamana suatu alur melibatkan **lebih dari 3 kondisi/variabel input**.
+**DILARANG** menulis paragraf skenario "Jika x maka y" beruntun (Bloated AC) bila suatu alur melibatkan **lebih dari 3 kondisi/variabel input**.
 
 > **Aturan Wajib:** Jika spesifikasi fungsi melibatkan lebih dari 3 kondisi/variabel input, **Matriks Logika Wajib Menggantikan Teks Narasi.**
 
@@ -300,7 +300,7 @@ THEN: Modal tertutup
 ##### **Contoh Narasi AC yang Buruk (JANGAN Lakukan Ini)**
 
 ```
-BLOATED AC — Narasi beruntun:
+BLOATED AC: narasi beruntun:
 
 "Jika Status User=Aktif, dan Lokasi=Jakarta, dan Saldo>=1000, maka Tampilkan Tombol Order."
 "Jika Status User=Pasif, dan Lokasi=Jakarta, dan Saldo>=1000, maka Sembunyikan Tombol Order dan munculkan Alert."
@@ -331,7 +331,7 @@ Di dalam penulisan User Story oleh BA, cukup merujuk pada tabel MRTM:
 | **Acceptance Criteria ID** | Referensikan AC-ID induk (format: `AC-XX.YY`) |
 | **User** | Persona yang menjalankan skenario |
 | **Test Case ID (TCID)** | ID unik per baris kombinasi (format: `TRM_[MODUL]_XXX`). Diisi oleh BA, diuji kelulusannya oleh QA |
-| **[Variabel 1] s.d. [Variabel N]** | Kolom variabel bersifat **kondisional/fleksibel** — dapat dikurangi atau ditambah tergantung kebutuhan skenario dan kompleksitas parameter di lapangan |
+| **[Variabel 1] s.d. [Variabel N]** | Kolom variabel bersifat **kondisional/fleksibel**: kurangi atau tambah sesuai kebutuhan skenario |
 | **Kondisi Khusus** | Kondisi tambahan yang tidak tercakup di variabel standar. Isi `[-]` jika tidak ada |
 | **HASIL (EXPECTED RESULT)** | Hasil yang diharapkan untuk kombinasi variabel tersebut. Harus **observable dan verifiable** |
 
@@ -355,8 +355,8 @@ Di dalam penulisan User Story oleh BA, cukup merujuk pada tabel MRTM:
 
 | Dokumen | Topik Terkait |
 | :--- | :--- |
-| **Appendix D** — Panduan Praktik US & AC | Anatomi US, Vertical Slicing, Bloated AC vs Standar |
-| **Bab 5 §5.3.4** — AC Testability Awareness | Equivalence Partitioning, Boundary Value Analysis, Checklist Testability |
-| **Bab 14** — Master Requirement & Test Matrix (MRTM) | Detail format MRTM, Variable Efficiency ([ANY]/[-]), Three Amigos Sync |
-| **Bab 4 §4.4** — Rule P3-01 | Satu AC hanya memuat satu kondisi THEN |
-| **Appendix B** — Checklist BA | Checklist kelengkapan deliverable BA |
+| **Appendix D**: Panduan Praktik US & AC | Anatomi US, Vertical Slicing, Bloated AC vs Standar |
+| **Bab 5 §5.3.4**: AC Testability Awareness | Equivalence Partitioning, Boundary Value Analysis, Checklist Testability |
+| **Bab 14**: Master Requirement & Test Matrix (MRTM) | Detail format MRTM, Variable Efficiency ([ANY]/[-]), Three Amigos Sync |
+| **Bab 4 §4.4**: Rule P3-01 | Satu AC hanya memuat satu kondisi THEN |
+| **Appendix B**: Checklist BA | Checklist kelengkapan deliverable BA |

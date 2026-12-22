@@ -1,16 +1,16 @@
-# Appendix D — Panduan Praktik User Story & Acceptance Criteria
+# Appendix D: Panduan Praktik User Story & Acceptance Criteria
 
 ---
 
 ## D.1 Anatomi User Story yang Benar
 
-User Story (US) bukanlah sekadar penjabaran fitur teknis yang diinginkan programmer, melainkan sebuah **kebutuhan dari sudut pandang pengguna akhir**. Struktur dasarnya harus selalu memegang rumusan:
+User Story (US) menjelaskan **kebutuhan dari sudut pandang pengguna akhir**. Tulis dengan rumusan:
 
 > **Sebagai** `[Peran/Aktor]`, **Saya ingin** `[Aksi/Fitur]`, **Sehingga** `[Nilai Bisnis/Tujuan]`.
 
 ### Kesalahan Umum Penulisan US:
 
-* **Salah (Fokus Teknis):** "Sebagai sistem, saya ingin memiliki database pelanggan sehingga saya bisa menyimpannya." *(Sistem bukan pengguna, tidak ada nilai bisnis nyata)*
+* **Salah (Fokus Teknis):** "Sebagai sistem, saya ingin memiliki database pelanggan sehingga saya bisa menyimpannya." *(Sistem bukan pengguna, tidak ada nilai bisnis)*
 * **Salah (Tanpa Nilai):** "Sebagai pengguna, saya ingin tombol filter warna." *(Apa fungsi filternya?)*
 
 * **Benar:** "Sebagai **Pembeli**, saya ingin **menyaring produk berdasarkan warna**, sehingga **saya bisa lebih cepat menemukan baju yang sesuai dengan preferensi saya**."
@@ -19,11 +19,11 @@ User Story (US) bukanlah sekadar penjabaran fitur teknis yang diinginkan program
 
 ## D.2 Teknik "Vertical Slicing" (Memecah Epic)
 
-Seringkali Klien memberikan permintaan fitur yang terlalu raksasa (Epic). Sebuah fitur besar harus dipecah menjadi User Story yang kecil dan independen agar bisa diselesaikan dalam 1 Sprint (Kriteria **INVEST**).
+Klien sering meminta fitur yang terlalu besar (Epic). Pecah fitur itu menjadi User Story yang kecil dan independen supaya tim bisa menyelesaikannya dalam 1 Sprint (Kriteria **INVEST**).
 
-**Contoh Kasus — Fitur Pembayaran:**
+**Contoh Kasus: Fitur Pembayaran**
 
-* **Asal (Epic):** "Sebagai pelanggan, saya ingin bisa membayar belanjaan saya." *(Terlalu besar!)*
+* **Asal (Epic):** "Sebagai pelanggan, saya ingin bisa membayar belanjaan saya." *(Terlalu besar)*
 * **Dipecah Menjadi (US):**
   1. **US 1:** "Sebagai pelanggan, saya ingin bisa membayar menggunakan Saldo Dompet."
   2. **US 2:** "Sebagai pelanggan, saya ingin bisa membayar menggunakan Kartu Kredit."
@@ -42,22 +42,22 @@ Gunakan format **BDD (Behavior-Driven Development)**:
 * **THEN (Hasil Akhir):** Konsekuensi spesifik dari aksi tersebut (*THEN sistem memunculkan Invoice...*)
 
 > [!CAUTION]
-> **Aturan Emas:** Satu blok AC **Maksimal hanya boleh memiliki SATU hasil akhir yang diuji (THEN)**. Jika ada kondisi cabang/hasil berbeda, buat menjadi AC-2, AC-3 dan seterusnya.
+> **Aturan:** Satu blok AC **Maksimal hanya boleh memiliki SATU hasil akhir yang diuji (THEN)**. Jika ada kondisi cabang/hasil berbeda, buat menjadi AC-2, AC-3 dan seterusnya.
 
 ---
 
 ## D.4 Contoh Praktis: "Bloated AC" vs "AC Standar"
 
-Berikut adalah contoh untuk skenario sebuah tombol "Submit" Login.
+Contoh ini memakai skenario tombol "Submit" pada halaman Login.
 
 ### Contoh AC yang "Bloated" (Membengkak dan Buruk)
 "Jika user mengisi email dan password dengan benar maka dia masuk dashboard, tapi kalau email atau passwordnya salah akan muncul pesan error warna merah, tapi kalau dia kosongkan salah satunya tombol submit tidak bisa diklik."
 
-*(Sangat membingungkan, sulit untuk dibuat Test Case oleh QA, developer mudah terlewat mengimplementasikan alert error).*
+*(QA sulit membuat Test Case dari kalimat ini, dan developer mudah melewatkan alert error).*
 
 ### Contoh yang Terstruktur (Sesuai Template T-09 & T-App-BA)
 
-Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengkap komponen lainnya harus ditulis mengikuti standar kerangka kerja **Template T-09**:
+Pisahkan bagian "User Story", "Acceptance Criteria", dan komponen lainnya mengikuti **Template T-09**:
 
 ```markdown
 # USER STORY - Login System
@@ -113,13 +113,13 @@ Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengk
 - [ ] Unit test passed
 ```
 
-*(Catatan: Saat pekerjaan di lapangan nanti direkapitulasi, struktur narasi di atas adalah bahan dasar yang dipindahkan ke dalam kolom-kolom repositori Excel resmi: **T-App-BA** yang merangkum seluruh User Story aplikasi. Nomor AC di narasi cukup unik di dalam satu story, misalnya `AC-01`. Di Excel dan MRTM nomornya memuat nomor story, sehingga `AC-01` milik `US-05` ditulis `AC-05.01`.)*
+*(Catatan: Saat merekap pekerjaan, pindahkan narasi di atas ke kolom Excel resmi **T-App-BA**, yang merangkum seluruh User Story aplikasi. Nomor AC di narasi cukup unik di dalam satu story, misalnya `AC-01`. Di Excel dan MRTM nomornya memuat nomor story, sehingga `AC-01` milik `US-05` ditulis `AC-05.01`.)*
 
 ---
 
 ## D.5 Kapan Narasi AC Berhenti dan Menjadi Tabel (MRTM)?
 
-Skenario di atas masih dapat dinikmati bacanya karena batasnya jelas (berpusat pada sekumpulan input tunggal). Namun, bagaimana jika fitur tersebut adalah **Kalkulator Diskon**, di mana:
+Skenario di atas masih mudah dibaca karena inputnya sedikit. Bandingkan dengan fitur **Kalkulator Diskon** yang punya variabel:
 
 - Tipe User: Bronze, Silver, Gold.
 - Lokasi Transaksi: Jabodetabek, Luar.
@@ -128,10 +128,10 @@ Skenario di atas masih dapat dinikmati bacanya karena batasnya jelas (berpusat p
 
 Partisi di atas tidak boleh tumpang tindih atau berlubang: setiap nilai saldo harus masuk tepat satu partisi (lihat Equivalence Partitioning di Bab 5 §5.3.4).
 
-Jika skenario melibatkan **lebih dari 3 kondisi/variabel input**, maka **BERHENTILAH** menulis dengan teknik narasi *Given-When-Then*.
+Jika skenario melibatkan **lebih dari 3 kondisi/variabel input**, **BERHENTILAH** menulis dengan narasi *Given-When-Then*.
 
 > [!IMPORTANT]
-> **Rule of Thumb:** Alihkan penulisan AC kompleks Anda ke format matriks (**Master Requirement & Test Matrix / MRTM** - *Lihat Bab 14*). Narasi paragraf panjang Anda hanya akan berujung pada miskomunikasi logika dan celah pengujian (*Boundary Value*) oleh QA.
+> **Patokan:** Alihkan penulisan AC kompleks Anda ke format matriks (**Master Requirement & Test Matrix / MRTM** - *Lihat Bab 14*). Narasi panjang membuat QA salah paham dan melewatkan pengujian nilai batas (*Boundary Value*).
 
 ---
 

@@ -1,4 +1,4 @@
-"""Shipped skills must match BA Handbook v2.10 (codes, templates, phase names)."""
+"""Shipped skills must match BA Handbook v2.11 (codes, templates, phase names)."""
 import re
 
 import build_plugin as B
@@ -64,7 +64,7 @@ def test_no_em_dashes_in_shipped_docs():
 
 def test_handbook_version_is_current():
     for name in ('README.md', '.claude-plugin/plugin.json'):
-        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.10'], name
+        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.11'], name
 
 
 def test_mrtm_threshold_counts_conditions_or_input_variables():
