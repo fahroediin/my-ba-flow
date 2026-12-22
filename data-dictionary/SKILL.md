@@ -30,7 +30,7 @@ For each attribute of each entity:
 - **Domain/allowed values.** The set of valid values or the valid range.
 - **Required?** Is this attribute always present, or only in certain states or contexts?
 - **Source.** Where does this value come from? (User input, calculated, imported from system X, derived from attribute Y.)
-- **Business rules.** Any rules that govern this attribute (cross-reference `RULE-XX` from the business rules catalog).
+- **Business rules.** Any rules that govern this attribute (cross-reference `BRL-XXX` from the business rules catalog).
 - **Sensitivity.** Is this PII, financial, health, or otherwise sensitive? Drives security and compliance decisions downstream.
 
 For relationships between entities:
@@ -64,7 +64,7 @@ For relationships between entities:
 
 | Attribute | Definition | Type | Domain | Required | Source | Rules | Sensitivity |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| (name) | (meaning) | (business type) | (values/range) | Yes/No/Conditional | (source) | RULE-XX | PII/Financial/None |
+| (name) | (meaning) | (business type) | (values/range) | Yes/No/Conditional | (source) | BRL-XXX | PII/Financial/None |
 
 ### Relationships
 

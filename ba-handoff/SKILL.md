@@ -40,7 +40,7 @@ Also check `docs/business/` for any user stories and AC that already exist.
 
 ### MRTM pre-flight (Bab 14)
 
-For every story with more than 3 logic branches: verify that an MRTM table exists and every row has a non-empty Expected Result. Stories without MRTM coverage for complex logic are flagged as Not Ready.
+For every story with more than 3 conditions or input variables: verify that an MRTM table exists and every row has a non-empty Expected Result. Stories without MRTM coverage for complex logic are flagged as Not Ready.
 
 Report what is found and what is missing. Not every artifact is required for every project, but flag significant gaps (e.g. no BRD, no process maps) and ask the user whether to proceed or fill them first.
 
@@ -175,7 +175,7 @@ Every story in the handoff must pass the DoR gate before entering a sprint (Rule
 | --- | --- | --- | --- |
 | 1 | US in standard format with unique ID | [ ] | |
 | 2 | AC complete (Given-When-Then, max 1 THEN per AC) | [ ] | |
-| 3 | MRTM prepared for features with >3 logic branches | [ ] | |
+| 3 | MRTM prepared for features with >3 conditions or input variables | [ ] | |
 | 4 | Story Mindmap available for complex features | [ ] | |
 | 5 | Process Model (BPMN / Mermaid) available | [ ] | |
 | 6 | QA validated logic (status: Pass) | [ ] | |

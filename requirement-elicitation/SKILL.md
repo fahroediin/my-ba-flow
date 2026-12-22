@@ -28,7 +28,7 @@ Then interview the user one topic at a time, recommending an answer for each. Co
   - Source stakeholder(s)
   - Acceptance measure: how do you know this requirement is met?
 - **Business rules.** The policies, constraints, and logic the business enforces regardless of any system. These are not features; they are facts about how the business operates. Examples: "An order above $10,000 requires manager approval", "Customers in region X are exempt from tax Y". For each rule:
-  - A unique ID (`RULE-XX`)
+  - A unique ID (`BRL-XXX`)
   - The rule statement
   - Source (regulation, policy, convention)
   - Exception handling: what happens when the rule cannot be met?
@@ -53,7 +53,7 @@ When eliciting or writing acceptance criteria for any requirement:
 
 - **Rule P3-01**: each AC must have exactly **one THEN clause**. If there are multiple outcomes, split into separate ACs.
 - **Rule RE-04**: each AC must include **boundary values** and **edge cases** so QA can derive test cases using Equivalence Partitioning and Boundary Value Analysis without further clarification.
-- **MRTM rule (Bab 14)**: if a feature's logic involves more than **3 input variables or decision branches**, do not write AC as narrative prose. Instead, reference a tabular MRTM (Master Requirement and Test Matrix). Write the AC as: *"Refer to MRTM rows TRM_XXX_001 through TRM_XXX_NNN for comprehensive logic combinations."*
+- **MRTM rule (Bab 14)**: if a feature's logic involves more than **3 conditions or input variables**, do not write AC as narrative prose. Instead, reference a tabular MRTM (Master Requirement and Test Matrix). Write the AC as: *"Refer to MRTM rows TRM_XXX_001 through TRM_XXX_NNN for comprehensive logic combinations."*
 
 ## Phase 2: Synthesize
 
@@ -158,7 +158,7 @@ Follow the BA Handbook BRD template **T-07** (Bab 8). Where a section's detail l
 
 | ID | Rule | Category | Source | Exceptions | Related BR |
 | --- | --- | --- | --- | --- | --- |
-| RULE-01 | (statement) | (validation/authorization/calculation/workflow) | (source) | (exception handling) | BR-XX |
+| BRL-001 | (statement) | (validation/authorization/calculation/workflow) | (source) | (exception handling) | BR-XX |
 ```
 
 Group rules by category. Each rule traces back to the BR it supports.

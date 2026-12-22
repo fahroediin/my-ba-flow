@@ -63,7 +63,7 @@ Tidak memuat harga, diskon, model lisensi, atau timeline. Itu wewenang BD.
 ```markdown
 | ID | Aturan | Sumber | Bukti | Label |
 | --- | --- | --- | --- | --- |
-| BR-01 | (aturan) | kode / UI / API | (yang dicoba dan hasilnya) | Terbukti / Asumsi |
+| BRL-001 | (aturan) | kode / UI / API | (yang dicoba dan hasilnya) | Terbukti / Asumsi |
 ```
 
 `Terbukti`: aturan dicoba di aplikasi yang berjalan dan berperilaku konsisten. `Asumsi`: terlihat di kode atau tampilan tetapi belum dicoba atau tidak bisa dicoba. Label ini hanya menyatakan perilaku aplikasi; kecocokan dengan cara kerja klien dicatat terpisah sebagai status klien (`dikonfirmasi`, `dibantah`, `belum`) di debrief.
@@ -73,7 +73,7 @@ Tidak memuat harga, diskon, model lisensi, atau timeline. Itu wewenang BD.
 ```markdown
 | ID | Hal yang dikonfirmasi | Asal (BR/F) | Label | Pertanyaan ke calon klien | Dampak bila salah | Status klien |
 | --- | --- | --- | --- | --- | --- | --- |
-| AS-01 | | BR-03 | Terbukti / Asumsi | | | dikonfirmasi / dibantah / belum |
+| AS-01 | | BRL-003 | Terbukti / Asumsi | | | dikonfirmasi / dibantah / belum |
 ```
 
 Isi semua aturan `Asumsi`, aturan `Terbukti` yang menentukan proses harian klien, dan fitur tanpa kebutuhan jelas. Kolom Status klien diisi saat debrief.

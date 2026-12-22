@@ -1,6 +1,6 @@
 # my-ba-flow: Business Analyst Pipeline (Agent Skills)
 
-A personal skill library that turns the internal **BA Handbook v2.1** (https://ba.learning.my.id, login required) into an agent skill pipeline. Every skill follows the open [Agent Skills](https://agentskills.io) format, so it runs in Claude Code, Codex, Antigravity, Gemini CLI, Cursor, GitHub Copilot and other agents that read `SKILL.md`. You start with a business need at project kickoff and finish with a solution evaluation. Along the way the skills write the planning, requirements, process, impact, validation and handoff artifacts the handbook requires. Each skill reads what the previous one wrote, so you can trace any decision from business objective to delivered solution.
+A personal skill library that turns the internal **BA Handbook v2.5** (https://ba.learning.my.id, login required) into an agent skill pipeline. Every skill follows the open [Agent Skills](https://agentskills.io) format, so it runs in Claude Code, Codex, Antigravity, Gemini CLI, Cursor, GitHub Copilot and other agents that read `SKILL.md`. You start with a business need at project kickoff and finish with a solution evaluation. Along the way the skills write the planning, requirements, process, impact, validation and handoff artifacts the handbook requires. Each skill reads what the previous one wrote, so you can trace any decision from business objective to delivered solution.
 
 All BA artifacts live in `docs/ba/`. When a skill and the handbook disagree, follow the handbook.
 

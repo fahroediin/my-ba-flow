@@ -76,7 +76,7 @@ Tag every recovered item:
 ```markdown
 | Rule ID | Description | Source (where found) | Confidence | Validated By |
 | --- | --- | --- | --- | --- |
-| RRULE-01 | (extracted rule) | source code / DB / SME / logs | High/Medium/Low | (name) |
+| BRL-001 | (extracted rule) | source code / DB / SME / logs | High/Medium/Low | (name) |
 ```
 
 > **Rule RV-02 (Bab 4A):** every extracted business rule must record Rule ID, Description, Source, Confidence Level, and Validated By.

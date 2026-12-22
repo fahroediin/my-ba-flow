@@ -1,4 +1,4 @@
-"""Shipped skills must match BA Handbook v2.1 (codes, templates, phase names)."""
+"""Shipped skills must match BA Handbook v2.5 (codes, templates, phase names)."""
 import re
 
 import build_plugin as B
@@ -60,3 +60,24 @@ def test_no_em_dashes_in_shipped_docs():
     exempt = ('us-ac-writer/references/', 'stop-slop/references/')
     hits = [k for k, t in shipped_texts().items() if not k.startswith(exempt) and '—' in t]
     assert hits == []
+
+
+def test_handbook_version_is_current():
+    for name in ('README.md', '.claude-plugin/plugin.json'):
+        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.5'], name
+
+
+def test_mrtm_threshold_counts_conditions_or_input_variables():
+    """Bab 4.7.1, 5 dan 14: MRTM wajib bila lebih dari 3 kondisi/variabel input."""
+    for name, text in shipped_texts().items():
+        assert re.findall(r'(?:logic|decision) branches|>3 branches', text) == [], name
+    for skill in ('ba-grooming', 'ba-handoff', 'change-request', 'requirement-elicitation'):
+        text = (B.REPO / skill / 'SKILL.md').read_text(encoding='utf-8')
+        assert 'conditions or input variables' in text, skill
+
+
+def test_business_rules_use_brl_codes():
+    """Handbook 2.4: aturan bisnis memakai BRL-, supaya tidak tertukar dengan BR- (business requirement)."""
+    for name, text in shipped_texts().items():
+        assert re.findall(r'\bR?RULE-(?:\d+|XX)', text) == [], name
+    assert not re.search(r'\bBR-\d', shipped_texts()['product-onboarding/references/output-templates.md'])

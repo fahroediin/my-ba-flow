@@ -100,7 +100,7 @@ For each screen, produce a detailed field specification. This is the core delive
 
 | Rule ID | Rule | Behavior |
 | --- | --- | --- |
-| RULE-XX | (from business rules catalog) | (how it manifests on this screen) |
+| BRL-XXX | (from business rules catalog) | (how it manifests on this screen) |
 ```
 
 ### Validation rules

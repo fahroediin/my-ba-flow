@@ -79,7 +79,7 @@ Once the CR is approved:
 
 1. Update every affected artifact (`brd.md`, `business-rules.md`, user stories, `traceability-matrix.md`), bumping each document's version and Revision History (Rule DL-02).
 2. Increment the baseline version and note the CR ID in the changed rows of the RTM.
-3. If the change affects complex logic (>3 branches), re-run the MRTM and a Three Amigos Sync before the change re-enters a sprint (DoR, Bab 4.7.1).
+3. If the change affects complex logic (>3 conditions or input variables), re-run the MRTM and a Three Amigos Sync before the change re-enters a sprint (DoR, Bab 4.7.1).
 4. Record the CR in the CR Register.
 
 ## Artifact 2: CR Register (`change-requests/cr-register.md`)
