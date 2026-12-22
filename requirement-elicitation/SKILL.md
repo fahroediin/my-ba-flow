@@ -32,15 +32,16 @@ Then interview the user one topic at a time, recommending an answer for each. Co
   - The rule statement
   - Source (regulation, policy, convention)
   - Exception handling: what happens when the rule cannot be met?
-- **Non-functional requirements (business perspective).** Business-side expectations about system quality. Each NFR must be categorized under one of the **ISO/IEC 25010** characteristics (Rule P3-04):
+- **Non-functional requirements (business perspective).** Business-side expectations about system quality. Each NFR must be categorized under one of the nine **ISO/IEC 25010:2023** characteristics (Rule P3-04):
   - **Functional Suitability**: completeness, correctness, appropriateness
   - **Performance Efficiency**: time behaviour, resource utilization, capacity
   - **Compatibility**: co-existence, interoperability
-  - **Usability**: learnability, operability, accessibility
-  - **Reliability**: maturity, availability, fault tolerance, recoverability
-  - **Security**: confidentiality, integrity, non-repudiation, accountability, authenticity
+  - **Interaction Capability** (formerly Usability): appropriateness recognizability, learnability, operability, user error protection, user engagement, inclusivity, user assistance, self-descriptiveness
+  - **Reliability**: faultlessness, availability, fault tolerance, recoverability
+  - **Security**: confidentiality, integrity, non-repudiation, accountability, authenticity, resistance
   - **Maintainability**: modularity, reusability, analysability, modifiability, testability
-  - **Portability**: adaptability, installability, replaceability
+  - **Flexibility** (formerly Portability): adaptability, scalability, installability, replaceability
+  - **Safety**: operational constraint, risk identification, fail safe, hazard warning, safe integration. Write "not applicable" when the system cannot harm people, property, or the environment
   Every NFR must have a measurable target, not subjective descriptions.
 - **Constraints and assumptions.** Budget limits, timeline, regulatory deadlines, technology mandates from IT, integration requirements with existing systems. Separate hard constraints (non-negotiable) from assumptions (believed true but unverified).
 - **Dependencies.** Other projects, systems, teams, or decisions this initiative depends on. For each, note the dependency type (blocks, informs, shares resources) and current status.
@@ -107,7 +108,7 @@ Follow the BA Handbook BRD template **T-07** (Bab 8). Where a section's detail l
 
 ## 10. Business Requirements
 ### 10.1 (Functional Area)
-| ID | Requirement | Level (ISO 29148) | Priority (MoSCoW) | Source | Acceptance Measure |
+| ID | Requirement | Level (BABOK 2.3) | Priority (MoSCoW) | Source | Acceptance Measure |
 | --- | --- | --- | --- | --- | --- |
 | BR-01 | The system shall ... | Business/Stakeholder/Solution | Must/Should/Could/Won't | SH-XX | (measure) |
 
@@ -148,7 +149,7 @@ Follow the BA Handbook BRD template **T-07** (Bab 8). Where a section's detail l
 | Role | Name | Date | Signature |
 | --- | --- | --- | --- |
 
-*Approval authority (Bab 4.6): reviewed by BA Lead, approved by Business Stakeholder + Sponsor. Once approved the BRD is Baselined (Rule P5-01); later changes require a Change Request (`change-request`, Rule P7-01).*
+*Approval authority (Bab 4.6): reviewed by Head of BA and Dev Lead / Architect (technical review, Rule QR-02), approved by Business Stakeholder + Sponsor. Once approved the BRD is Baselined (Rule P5-01); later changes require a Change Request (`change-request`, Rule P7-01).*
 ```
 
 ### Artifact 2: Business Rules Catalog (`business-rules.md`)

@@ -161,16 +161,18 @@ Map each deliverable to its required reviewer and approver. Sign-off must be wri
 
 | Document Type | Reviewer | Approver |
 | --- | --- | --- |
-| User Stories + AC | BA Lead / Sr BA | Product Owner |
-| Business Requirements Document (BRD) | BA Lead | Business Stakeholder + Sponsor |
-| Functional Specification Document (FSD) | BA Lead + Dev Lead | Product Owner + Dev Lead |
-| Process Model (BPMN / Mermaid) | BA Lead | Process Owner |
-| Non-Functional Requirements | BA Lead + Architect | Architect + Tech Lead |
-| Change Request | BA Lead | PM + Sponsor (Change Control Board) |
+| User Stories + AC | Head of BA / Senior BA | Product Owner |
+| Business Requirements Document (BRD) | Head of BA + Dev Lead / Architect (technical review, Rule QR-02) | Business Stakeholder + Sponsor |
+| Product Requirements Document (PRD) | Head of BA + Tech Lead / Architect | Product Owner + Business Stakeholder / Sponsor |
+| Functional Specification Document (FSD) | Head of BA + Dev Lead | Product Owner + Dev Lead |
+| Process Model (BPMN / Mermaid) | Head of BA | Process Owner |
+| Reverse Engineering results (As-Is) | Head of BA | Process Owner (Rule RV-06) |
+| Non-Functional Requirements | Head of BA + Architect | Architect + Tech Lead |
+| Change Request | Head of BA | PM + Sponsor (Change Control Board) |
 
 ## Definition of Ready Compliance (Bab 4.7.1)
 
-Every story in the handoff must pass the DoR gate before entering a sprint (Rule P6-03):
+Every story in the handoff must pass the DoR gate before entering a sprint (Rule P6-03). The gate applies to stories already approved by the Product Owner (Bab 4.6, Rule P4-02):
 
 | # | DoR Criterion | Status | Notes |
 | --- | --- | --- | --- |
@@ -182,7 +184,7 @@ Every story in the handoff must pass the DoR gate before entering a sprint (Rule
 | 6 | QA validated logic (status: Pass) | [ ] | |
 | 7 | Three Amigos Sync completed for every story (BA + QA + Dev, max 15 min) | [ ] | |
 | 8 | Sample Data Requirements identified | [ ] | |
-| 9 | No open logic gaps (MRTM Expected Results all filled) | [ ] | |
+| 9 | No open logic gaps (every THEN in the AC and every MRTM Expected Result filled) | [ ] | |
 | 10 | Peer review completed (min. 1 reviewer) | [ ] | |
 ```
 

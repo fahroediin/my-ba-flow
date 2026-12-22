@@ -1,7 +1,7 @@
 {
   "name": "my-ba-flow",
-  "version": "1.8.2",
-  "description": "Business Analyst pipeline aligned to the internal BA Handbook v2.6 (https://ba.learning.my.id). Two work models: project based (a client need, from project kickoff to solution evaluation across the 8-phase BA lifecycle) and product based (a finished app handed over as zip or rar: product onboarding, guided demo or FGD for prospective clients, fit-gap, then entry into a Handbook project).",
+  "version": "1.8.3",
+  "description": "Business Analyst pipeline aligned to the internal BA Handbook v2.10 (https://ba.learning.my.id). Two work models: project based (a client need, from project kickoff to solution evaluation across the 8-phase BA lifecycle) and product based (a finished app handed over as zip or rar: product onboarding, guided demo or FGD for prospective clients, fit-gap, then entry into a Handbook project).",
   "homepage": "https://ba.learning.my.id",
   "author": {
     "name": "Fahrudin"

@@ -72,7 +72,7 @@ Read the affected artifacts under `docs/ba/`: `brd.md`, `business-rules.md`, `tr
 ## 7. Approval
 | Role | Name | Decision | Date | Signature |
 | --- | --- | --- | --- | --- |
-| BA Lead (Reviewer) | | | | |
+| Head of BA (Reviewer) | | | | |
 | PM + Sponsor (Change Control Board) (Approver) | | | | |
 ```
 

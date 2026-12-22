@@ -103,7 +103,7 @@ Rules:
 2. Usulan: `Kandidat roadmap` when two or more clients asked for it, or when one client marked it Penentu deal and it is Fitur produk. `Kustom` when it stays specific to one client. `Pantau` otherwise.
 3. Record Tidak dibutuhkan features as well: features that several clients skip are candidates to simplify or make optional.
 4. Never delete a row; the history is the evidence for the roadmap.
-5. Tell the user which rows reached `Kandidat roadmap` this time, so they can bring them to the Head of Product. This file is input for product decisions, not a decision.
+5. Tell the user which rows reached `Kandidat roadmap` this time, so they can bring them to the Head of Delivery. This file is input for product decisions, not a decision.
 
 ## Step 6: Entry into a project (when the client proceeds)
 

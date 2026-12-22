@@ -1,4 +1,4 @@
-"""Shipped skills must match BA Handbook v2.6 (codes, templates, phase names)."""
+"""Shipped skills must match BA Handbook v2.10 (codes, templates, phase names)."""
 import re
 
 import build_plugin as B
@@ -64,7 +64,7 @@ def test_no_em_dashes_in_shipped_docs():
 
 def test_handbook_version_is_current():
     for name in ('README.md', '.claude-plugin/plugin.json'):
-        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.6'], name
+        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.10'], name
 
 
 def test_mrtm_threshold_counts_conditions_or_input_variables():
@@ -100,3 +100,44 @@ def test_change_request_separates_user_requests_from_qa_findings():
     assert 'Rule P7-03' in routing and 'PM decides' in routing
     assert 'UAT' in routing and 'defect' in routing
     assert '**Rule P7-03:**' in text
+
+
+def skill(name):
+    return (B.REPO / name / 'SKILL.md').read_text(encoding='utf-8')
+
+
+def test_roles_match_the_team_structure():
+    """Handbook 2.10: tidak ada BA Lead dan Steering Committee; Head of Product kini Head of Delivery."""
+    for name, text in shipped_texts().items():
+        assert not re.search(r'BA Lead|Steering Committee|Head of Product', text), name
+
+
+def test_risk_escalation_uses_the_single_path():
+    """Handbook 2.10 §7.5.2 dan §6.5.2: satu jalur eskalasi, tanpa tabel eskalasi sendiri."""
+    text = skill('impact-analysis')
+    assert '| Level | Score | Response |\n' in text.replace('\r\n', '\n')
+    assert 'Head of BA + Head of PM + Head of Delivery' in text and 'Director' in text
+    assert '6.5.2' in text
+
+
+def test_nfr_categories_follow_iso_25010_2023():
+    text = skill('requirement-elicitation')
+    assert 'ISO/IEC 25010:2023' in text
+    for name in ('Interaction Capability', 'Flexibility', 'Safety'):
+        assert f'**{name}**' in text
+    assert not re.search(r'\*\*(Usability|Portability)\*\*|maturity', text)
+
+
+def test_approval_table_matches_chapter_4():
+    """Handbook 2.10 §4.6 dan Rule QR-02."""
+    text = skill('ba-handoff')
+    for row in ('| User Stories + AC | Head of BA / Senior BA | Product Owner |',
+                '| Business Requirements Document (BRD) | Head of BA + Dev Lead / Architect (technical review, Rule QR-02) | Business Stakeholder + Sponsor |',
+                '| Product Requirements Document (PRD) | Head of BA + Tech Lead / Architect | Product Owner + Business Stakeholder / Sponsor |',
+                '| Reverse Engineering results (As-Is) | Head of BA | Process Owner (Rule RV-06) |'):
+        assert row in text, row
+
+
+def test_ready_for_sprint_requires_product_owner_approval():
+    for name in ('ba-grooming', 'ba-handoff'):
+        assert re.search(r'approved by the Product Owner[^\n]*Rule P4-02', skill(name)), name

@@ -60,8 +60,8 @@ Berikut adalah contoh untuk skenario sebuah tombol "Submit" Login.
 Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengkap komponen lainnya harus ditulis mengikuti standar kerangka kerja **Template T-09**:
 
 ```markdown
-# USER STORY L01 - Login System
-**ID:** US-AUTH-01
+# USER STORY - Login System
+**ID:** US-01
 **Priority:** Must Have
 
 ---
@@ -73,26 +73,26 @@ Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengk
 
 ## Acceptance Criteria
 
-### AC-01: Happy Flow - Login Berhasil
+### AC-01: Login berhasil
 * **GIVEN** Pengguna berada di halaman Login
 * **WHEN** Pengguna memasukkan Email dan Password yang terdaftar dengan tepat, lalu klik 'Submit'
 * **THEN** Pengguna dialihkan ke halaman Dashboard Utama
 
-### AC-02: Negative Flow - Password Salah
+### AC-02: Password salah
 * **GIVEN** Pengguna berada di halaman Login
 * **WHEN** Pengguna memasukkan Email yang terdaftar tetapi Password yang salah, lalu klik 'Submit'
 * **THEN** Muncul pesan *"Email atau kata sandi salah"* di atas formulir.
 
-### AC-03: Negative Flow - Akun Tidak Ada
+### AC-03: Email tidak terdaftar
 * **GIVEN** Pengguna berada di halaman Login
 * **WHEN** Pengguna memasukkan Email yang tidak terdaftar, lalu klik 'Submit'
 * **THEN** Muncul pesan yang sama persis dengan AC-02: *"Email atau kata sandi salah"*.
 
 > **Catatan keamanan:** Pesan untuk email tidak terdaftar sengaja dibuat sama dengan pesan password salah. Pesan yang berbeda, atau pengalihan otomatis ke halaman registrasi, memberi tahu penyerang email mana yang terdaftar (*user enumeration*; lihat OWASP Authentication Cheat Sheet). Tautan "Daftar" tetap tersedia di halaman Login.
 
-### AC-04: Boundary/Validation - Field Kosong
-* **GIVEN** Pengguna belum mengisi Email atau Password pada Halaman Login
-* **WHEN** Tidak ada input
+### AC-04: Field kosong
+* **GIVEN** Pengguna berada di halaman Login
+* **WHEN** Pengguna membiarkan Email atau Password kosong
 * **THEN** Tombol 'Submit' wajib berstatus *Disabled* / abu-abu.
 
 ## Business Rules
@@ -110,9 +110,10 @@ Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengk
 ## Definition of Done
 - [ ] Semua AC terpenuhi & lolos test execution oleh QA
 - [ ] Code reviewed
+- [ ] Unit test passed
 ```
 
-*(Catatan: Saat pekerjaan di lapangan nanti direkapitulasi, struktur narasi di atas adalah bahan dasar yang dipindahkan ke dalam kolom-kolom repositori Excel resmi: **T-App-BA** yang merangkum keseluruhan Epic/Sprint).*
+*(Catatan: Saat pekerjaan di lapangan nanti direkapitulasi, struktur narasi di atas adalah bahan dasar yang dipindahkan ke dalam kolom-kolom repositori Excel resmi: **T-App-BA** yang merangkum seluruh User Story aplikasi. Nomor AC di narasi cukup unik di dalam satu story, misalnya `AC-01`. Di Excel dan MRTM nomornya memuat nomor story, sehingga `AC-01` milik `US-05` ditulis `AC-05.01`.)*
 
 ---
 
@@ -123,6 +124,7 @@ Skenario di atas masih dapat dinikmati bacanya karena batasnya jelas (berpusat p
 - Tipe User: Bronze, Silver, Gold.
 - Lokasi Transaksi: Jabodetabek, Luar.
 - Saldo Belanja: < 100k, 100k–500k, > 500k.
+- Metode Pembayaran: Saldo, Kartu Kredit, Transfer Bank.
 
 Partisi di atas tidak boleh tumpang tindih atau berlubang: setiap nilai saldo harus masuk tepat satu partisi (lihat Equivalence Partitioning di Bab 5 §5.3.4).
 

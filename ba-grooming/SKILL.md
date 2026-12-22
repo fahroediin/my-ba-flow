@@ -121,7 +121,7 @@ Group questions under these headings. For each question, note why it matters to 
 
 #### 3. DoR Pre-check (Bab 4.7.1)
 
-For each story, run through the **Definition of Ready** checklist from the BA Handbook. Mark each item PASS / FAIL:
+For each story, run through the **Definition of Ready** checklist from the BA Handbook. A story enters a sprint only after it is approved by the Product Owner (Bab 4.6, Rule P4-02) and passes this checklist. Mark each item PASS / FAIL:
 
 | # | DoR Criterion | Status |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ For each story, run through the **Definition of Ready** checklist from the BA Ha
 | 6 | QA has validated logic and given status "Pass" | |
 | 7 | Three Amigos Sync completed for every story (BA + QA + Dev, max 15 min) | |
 | 8 | Sample Data Requirements identified | |
-| 9 | No open logic gaps (all Expected Results in MRTM filled) | |
+| 9 | No open logic gaps (every THEN in the AC and every MRTM Expected Result filled) | |
 | 10 | Peer review of requirement document completed (min. 1 reviewer) | |
 
 Stories that do not pass all DoR criteria must not enter a sprint (Rule P6-03).

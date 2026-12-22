@@ -22,9 +22,9 @@ Walk the user through each phase, one at a time.
 ### Phase 1: Discovery and Scoping
 - Identify remaining stakeholders and SMEs.
 - Inventory existing artifacts (documents, source code, database, logs) into an **Asset Inventory**.
-- Define the **RE Scope Statement** (target system, target modules, expected deliverables, timeline) and get BA Lead approval.
+- Define the **RE Scope Statement** (target system, target modules, expected deliverables, timeline) and get Head of BA approval.
 
-> **Rule RV-01 (Bab 4A):** every RE activity must start with an RE Scope Statement approved by the BA Lead.
+> **Rule RV-01 (Bab 4A):** every RE activity must start with an RE Scope Statement approved by the Head of BA.
 
 **Entry criteria:** target system identified; access to system/source code granted; at least one SME/user available.
 
@@ -88,7 +88,7 @@ Tag every recovered item:
 
 ## Input from product based
 
-When `fit-gap` hands over a client project that started from a finished product, run this skill in full (RE Scope Statement approved by the BA Lead, Rule RV-01, through sign-off): from this point the BA Handbook applies. Only the starting material differs. Read `docs/ba/product-input/` in the project folder:
+When `fit-gap` hands over a client project that started from a finished product, run this skill in full (RE Scope Statement approved by the Head of BA, Rule RV-01, through sign-off): from this point the BA Handbook applies. Only the starting material differs. Read `docs/ba/product-input/` in the project folder:
 
 - The five `product-onboarding` files (`product-brief.md`, `feature-inventory.md`, `business-rules-found.md`, `assumptions-to-confirm.md`, `demo-traps.md`) are Phase 1 to 3 material: asset inventory, extracted features, and extracted rules with evidence.
 - The client sessions (`debrief.md`, demo or FGD notes) count as SME/user confirmation.

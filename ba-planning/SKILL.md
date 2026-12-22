@@ -75,7 +75,7 @@ Elicit the planning context one topic at a time, recommending an answer for each
 ## 7. Approval
 | Role | Name | Date | Signature |
 | --- | --- | --- | --- |
-(PM and BA Lead approve before elicitation begins, Rule P1-01)
+(PM and Head of BA approve before elicitation begins, Rule P1-01)
 ```
 
 ### Artifact 2: BA Approach Document (`ba-approach.md`)
@@ -99,7 +99,7 @@ Follow the BA Handbook format (Bab 6.4.1):
 
 | Stakeholder | Information Needed | Format | Frequency | PIC | Channel |
 | --- | --- | --- | --- | --- | --- |
-| Sponsor | Progress, risks, decisions needed | Exec Summary | Bi-weekly | BA Lead | Email + Meeting |
+| Sponsor | Progress, risks, decisions needed | Exec Summary | Bi-weekly | Head of BA | Email + Meeting |
 | Domain SME | Detailed requirements, validation | Workshop | Weekly | BA | Workshop + Doc |
 | Dev Team | Requirements, clarifications | Grooming | Per Sprint | BA | Meeting + Tracker |
 | QA Team | AC, test scenarios | Walkthrough | Per Sprint | BA | Meeting + Doc |
@@ -122,7 +122,7 @@ flowchart LR
 
 - [ ] Stakeholder Register drafted (Rule P1-02: keep it updated on any change)
 - [ ] BA Approach approved
-- [ ] BA Work Plan approved by PM and BA Lead (Rule P1-01)
+- [ ] BA Work Plan approved by PM and Head of BA (Rule P1-01)
 - [ ] Communication Plan approved
 
 ## Output and handoff

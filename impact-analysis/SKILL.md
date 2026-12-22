@@ -117,18 +117,20 @@ Use the BA Handbook risk model exactly (Bab 7.5). Probability and Impact are sco
 | RISK-01 | (event) | RQ/SK/PR/CM/TC | 3 | 4 | 12 | Critical | SH-XX | (preventive action) | (reactive action) | Open |
 ```
 
-**Score to Level, Response, and Escalation (Bab 7.5.2):**
+**Score to Level and Response (Bab 7.5.2):**
 
-| Level | Score | Response | Escalation |
-| --- | --- | --- | --- |
-| Low | 1-3 | Accept & Monitor | None |
-| Medium | 4-6 | Mitigate: build an action plan | BA Lead |
-| High | 8-9 | Mitigate first: put the action plan at the top of the list | Head of BA + PM |
-| Critical | 12-16 | Act now: escalate to the Steering Committee | Steering Committee |
+| Level | Score | Response |
+| --- | --- | --- |
+| Low | 1-3 | Accept & Monitor |
+| Medium | 4-6 | Mitigate: build an action plan |
+| High | 8-9 | Mitigate first: put the action plan at the top of the list |
+| Critical | 12-16 | Act now |
+
+**Escalation path (Bab 6.5.2), the only one, shared by conflicts, risks, and issues:** Level 1 BA, Level 2 Head of BA, Level 3 Head of BA + Head of PM + Head of Delivery (Head of Delivery decides), Level 4 Director. The BA brings risks of Medium and above to the Head of BA, then the risk moves up one level when it stays unresolved. Low risks are only monitored.
 
 Rules to enforce while producing and maintaining this register:
 - **Rule RM-01:** the Risk Register must be updated at least every 2 weeks (or every sprint in Agile).
-- **Rule RM-02:** Critical and High risks go to escalation the same day. No Critical risk may sit without an action plan for more than 24 hours, no High risk for more than 3 working days.
+- **Rule RM-02:** Critical and High risks go to the Head of BA immediately. No Critical risk may sit without an action plan for more than 24 hours, no High risk for more than 3 days.
 - **Rule RM-03:** every unconfirmed assumption older than 2 weeks becomes an active risk; pull open items from `docs/ba/assumptions-log.md` and add them here.
 - **Rule RM-04:** a risk review is mandatory in every sprint retrospective or status meeting.
 
@@ -153,7 +155,7 @@ An **issue** is an event that has **already happened** and needs resolution (Bab
 | Medium | Disrupts progress | 5 working days |
 | Low | Minor, does not block progress | 10 working days |
 
-**Rule RM-06:** any issue that passes its SLA without progress must be escalated automatically to the next level.
+**Rule RM-06:** any issue that passes its SLA without progress must be escalated automatically to the next level of the path above. When a stakeholder conflict is also logged as an issue, use the shorter limit between this SLA and Rule SM-03 (5 working days).
 
 ### Artifact 4: Change Readiness Scorecard (`change-readiness.md`)
 
