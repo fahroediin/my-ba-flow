@@ -7,7 +7,7 @@ description: Compile all BA artifacts into a structured handoff package for the 
 
 The final step in the BA pipeline. Compiles all BA artifacts into a single package that engineering can consume, verifies completeness and consistency, and produces the traceability matrix that proves every requirement has a path to delivery.
 
-Aligned with BA Handbook Bab 4.6 (Approval), Bab 4.7 (Handoff), Bab 4.11.3 (Three Amigos), and Rules P5-02, P6-01, P6-03.
+Aligned with BA Handbook Bab 4.6 (Approval), Bab 4.7 (Handoff), Bab 4.11.3 (Three Amigos), and Rules P5-02, P6-01, P6-03, P7-03.
 
 Three deliverables: **handoff package, traceability matrix, and sign-off checklist.**
 
@@ -100,9 +100,10 @@ A structured summary document for the engineering team. Not a copy of every arti
 ## 8. Recommended Next Steps
 
 1. Hold a **Requirement Walkthrough** session (Rule P6-01): BA presents the handoff package to engineering, walking through key decisions, process maps, and complex business rules
-2. For complex stories, conduct a **Three Amigos Sync** (BA + QA + Dev, max 15 minutes per story) to align on MRTM logic and expected behavior (Bab 4.11.3)
-3. Engineering reviews this package and the linked artifacts
-4. Engineering designs the solution architecture and plans sprints
+2. Hold a **Three Amigos Sync** (BA + QA + Dev, max 15 minutes) for every user story to agree on its AC, its MRTM when it has one, and the expected behavior (Bab 4.11.3)
+3. Agree on the route for scenarios QA finds after the sprint starts: they go to the PM, who decides whether to build them in that sprint (Rule P7-03)
+4. Engineering reviews this package and the linked artifacts
+5. Engineering designs the solution architecture and plans sprints
 ```
 
 ## Artifact 2: Traceability Matrix (`traceability-matrix.md`)
@@ -179,7 +180,7 @@ Every story in the handoff must pass the DoR gate before entering a sprint (Rule
 | 4 | Story Mindmap available for complex features | [ ] | |
 | 5 | Process Model (BPMN / Mermaid) available | [ ] | |
 | 6 | QA validated logic (status: Pass) | [ ] | |
-| 7 | Three Amigos Sync completed (BA + QA + Dev) | [ ] | |
+| 7 | Three Amigos Sync completed for every story (BA + QA + Dev, max 15 min) | [ ] | |
 | 8 | Sample Data Requirements identified | [ ] | |
 | 9 | No open logic gaps (MRTM Expected Results all filled) | [ ] | |
 | 10 | Peer review completed (min. 1 reviewer) | [ ] | |

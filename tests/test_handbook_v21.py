@@ -1,4 +1,4 @@
-"""Shipped skills must match BA Handbook v2.5 (codes, templates, phase names)."""
+"""Shipped skills must match BA Handbook v2.6 (codes, templates, phase names)."""
 import re
 
 import build_plugin as B
@@ -64,7 +64,7 @@ def test_no_em_dashes_in_shipped_docs():
 
 def test_handbook_version_is_current():
     for name in ('README.md', '.claude-plugin/plugin.json'):
-        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.5'], name
+        assert re.findall(r'BA Handbook v(\d+\.\d+)', shipped_texts()[name]) == ['2.6'], name
 
 
 def test_mrtm_threshold_counts_conditions_or_input_variables():
@@ -81,3 +81,22 @@ def test_business_rules_use_brl_codes():
     for name, text in shipped_texts().items():
         assert re.findall(r'\bR?RULE-(?:\d+|XX)', text) == [], name
     assert not re.search(r'\bBR-\d', shipped_texts()['product-onboarding/references/output-templates.md'])
+
+
+def test_three_amigos_covers_every_story():
+    """Handbook 2.6 §4.11.3: Three Amigos untuk setiap user story, bukan hanya yang kompleks."""
+    for name, text in shipped_texts().items():
+        assert not re.search(r'complex stories[^\n]*Three Amigos', text, flags=re.I), name
+    for skill in ('ba-grooming', 'ba-handoff'):
+        text = (B.REPO / skill / 'SKILL.md').read_text(encoding='utf-8')
+        assert re.search(r'Three Amigos Sync[^\n]*every (?:user )?story', text), skill
+
+
+def test_change_request_separates_user_requests_from_qa_findings():
+    """Handbook 2.6 Rule P7-01 dan P7-03: permintaan User jadi CR, temuan QA diputuskan PM."""
+    text = (B.REPO / 'change-request' / 'SKILL.md').read_text(encoding='utf-8')
+    routing = text.split('## When this applies', 1)[1].split('## Pre-flight', 1)[0]
+    assert 'however small' in routing and 'traceability' in routing
+    assert 'Rule P7-03' in routing and 'PM decides' in routing
+    assert 'UAT' in routing and 'defect' in routing
+    assert '**Rule P7-03:**' in text

@@ -131,7 +131,7 @@ For each story, run through the **Definition of Ready** checklist from the BA Ha
 | 4 | Story Mindmap available for complex features | |
 | 5 | Process Model (BPMN / Mermaid) available for main business flows | |
 | 6 | QA has validated logic and given status "Pass" | |
-| 7 | Three Amigos Sync completed (BA + QA + Dev, max 15 min) | |
+| 7 | Three Amigos Sync completed for every story (BA + QA + Dev, max 15 min) | |
 | 8 | Sample Data Requirements identified | |
 | 9 | No open logic gaps (all Expected Results in MRTM filled) | |
 | 10 | Peer review of requirement document completed (min. 1 reviewer) | |

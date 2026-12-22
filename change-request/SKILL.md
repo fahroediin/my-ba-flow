@@ -1,17 +1,27 @@
 ---
 name: change-request
-description: Handle a change to a baselined requirement through the formal Change Request process, producing a Change Request Form with a mandatory impact analysis and routing it for approval, and logging the change. Use after requirements are approved/baselined and something must change: the user says "we need to change a requirement", "raise a change request", "the scope changed", "CR", "the stakeholder wants something different now", or a new need appears after sign-off. Any post-baseline change must go through this (Rules P7-01, DL-04).
+description: Handle a change to a baselined requirement through the formal Change Request process, producing a Change Request Form with a mandatory impact analysis and routing it for approval, and logging the change. Use after requirements are approved/baselined and something must change: the user says "we need to change a requirement", "raise a change request", "the scope changed", "CR", "the stakeholder wants something different now", or a new need appears after sign-off. Post-baseline requirement changes must go through this (Rules P7-01, DL-04).
 ---
 
 # Change Request
 
-The Support and Change Management step of the BA pipeline (Phase 7). Once requirements are Baselined (Rule P5-01), every change must go through a formal Change Request; a change made without a CR is a governance violation (Rule P7-01). This skill produces the Change Request Form, forces the mandatory impact analysis, and records the change.
+The Support and Change Management step of the BA pipeline (Phase 7). Once requirements are Baselined (Rule P5-01), a requirement change must go through a formal Change Request; a change made without a CR is a governance violation (Rule P7-01). Scenarios that QA finds after the sprint starts follow their own route (Rule P7-03). This skill produces the Change Request Form, forces the mandatory impact analysis, and records the change.
 
-Aligned with BA Handbook Bab 4.8 (Phase 7: Support & Change Management), Bab 8 (template T-18), and Rules R-03, P7-01, P7-02, DL-04.
+Aligned with BA Handbook Bab 4.8 (Phase 7: Support & Change Management), Bab 8 (template T-18), and Rules R-03, P7-01, P7-02, P7-03, DL-04.
 
 ## When this applies
 
 Use this only for changes to something already **approved / baselined**. If requirements are still in Draft, edit them directly through `requirement-elicitation` instead. If a conflict or defect is raised but not yet a requirement change, log it via the Issue Register in `impact-analysis`.
+
+Check `traceability-matrix.md` and ask who raised the item, then route it:
+
+| Situation after the sprint is approved | Route |
+| --- | --- |
+| The User asks for something that is not in the traceability documents | Change Request, however small it is (Rule P7-01) |
+| The need is already in the traceability documents, but the result does not match | Defect. Log it; no CR |
+| QA finds a scenario outside the AC after the sprint starts | Report it to the PM; no CR (Rule P7-03). The PM decides whether to build it in that sprint |
+
+When the PM takes a QA scenario into the sprint, the BA completes the AC or MRTM and the traceability matrix. When the PM does not, QA still tests it, and a result with defect status is reported to the User at that sprint's UAT, or fixed by engineering first if the sprint has time left. If the User then asks for new behavior, that request becomes a CR.
 
 ## Pre-flight
 
@@ -68,8 +78,9 @@ Read the affected artifacts under `docs/ba/`: `brd.md`, `business-rules.md`, `tr
 
 ## Mandatory rules to enforce
 
-- **Rule P7-01:** no post-baseline change proceeds without an approved CR. State this to the user if they try to skip it.
+- **Rule P7-01:** no post-baseline change proceeds without an approved CR. A User request outside the traceability documents counts as a CR regardless of size. State this to the user if they try to skip it.
 - **Rule P7-02:** every CR must carry an Impact Analysis covering scope, timeline, cost, and quality. Do not mark a CR ready for approval with Section 4 empty.
+- **Rule P7-03:** a scenario outside the AC that QA finds after the sprint starts goes to the PM for a decision. Do not draft a CR for it unless the User requests new behavior.
 - **Rule DL-04:** an Approved deliverable must not be edited until the CR is approved. Only after approval do you update the source artifacts.
 - **Rule P5-02:** approval must be written evidence (email, digital signature, tool sign-off).
 
