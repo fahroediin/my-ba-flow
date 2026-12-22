@@ -48,8 +48,8 @@ def read_tsv(text):
 def test_parse_groups_us_and_ac():
     d = T.parse(DOC)
     assert d['us'] == [
-        ['US-06', 'Menambahkan Sertifikat Talent', 'Manager', 'menambahkan data sertifikat baru ke profil talent', 'data kualifikasi talent selalu lengkap dan terbaru'],
-        ['US-07', 'Mengecek Kelayakan Order', 'Customer', 'membuka halaman order', 'order hanya dibuat oleh pelanggan yang memenuhi syarat'],
+        ['US-06', 'Menambahkan Sertifikat Talent', 'Manager', 'menambahkan data sertifikat baru ke profil talent', 'data kualifikasi talent selalu lengkap dan terbaru', ''],
+        ['US-07', 'Mengecek Kelayakan Order', 'Customer', 'membuka halaman order', 'order hanya dibuat oleh pelanggan yang memenuhi syarat', ''],
     ]
     assert [r[:2] for r in d['ac']] == [['AC-06.01', 'US-06'], ['AC-06.02', 'US-06'], ['AC-07.01', 'US-07']]
     assert all(r[6] == 'Draft' for r in d['ac'])
@@ -108,7 +108,7 @@ def test_convert_writes_bom_files(tmp_path):
     assert raw.startswith(b'\xef\xbb\xbf')
     header = read_tsv(raw.decode('utf-8-sig'))[0]
     assert header == ['AC-ID', 'US-ID', 'Skenario', 'GIVEN', 'WHEN', 'THEN', 'Status']
-    assert read_tsv((tmp_path / 'us.tsv').read_bytes().decode('utf-8-sig'))[0] == ['US-ID', 'Judul', 'Persona', 'Aksi yang dilakukan', 'Hasil nilai bisnis']
+    assert read_tsv((tmp_path / 'us.tsv').read_bytes().decode('utf-8-sig'))[0] == ['US-ID', 'Judul', 'Persona', 'Aksi yang dilakukan', 'Hasil nilai bisnis', 'Prioritas']
 
 
 def test_ac_table_without_us_heading_fails_with_line():
@@ -193,3 +193,11 @@ def test_same_module_mrtm_with_different_columns_fails():
 def test_guide_split_suffix_ids_are_accepted():
     ok = DOC.replace('| AC-06.02 |', '| AC-06.01b |', 1)
     assert [r[0] for r in T.parse(ok)['ac']][:2] == ['AC-06.01', 'AC-06.01b']
+
+
+def test_priority_column_is_read_and_old_tables_still_work():
+    new = DOC.replace('| Hasil nilai bisnis |\n|---|---|---|\n| Manager |', '| Hasil nilai bisnis | Prioritas |\n|---|---|---|---|\n| Manager |', 1)
+    new = new.replace('selalu lengkap dan terbaru |', 'selalu lengkap dan terbaru | Must |', 1)
+    rows = T.parse(new)['us']
+    assert [r[5] for r in rows] == ['Must', '']
+    assert all(len(r) == len(T.US_OUT) for r in rows)

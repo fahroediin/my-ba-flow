@@ -98,14 +98,14 @@ Pemisahan antara bagian "User Story" dengan "Acceptance Criteria", serta pelengk
 ## Business Rules
 | Rule ID | Deskripsi |
 |---------|-----------|
-| BR-001 | Jika pengguna memasukkan Password yang salah sebanyak 5 kali berturut-turut, akun dikunci sementara selama 15 menit. |
+| BRL-001 | Jika pengguna memasukkan Password yang salah sebanyak 5 kali berturut-turut, akun dikunci sementara selama 15 menit. |
 
 ## UI/UX Notes
 * Link ke panduan desain: `[Figma_Link]`
 * Pesan *error* pada `AC-02` dan `AC-03` memakai warna status error dengan ikon peringatan.
 
 ## Technical Notes
-* Integrasikan skrip _rate-limiting API_ untuk mengabulkan pengecekan `BR-001`.
+* Integrasikan skrip _rate-limiting API_ untuk mengabulkan pengecekan `BRL-001`.
 
 ## Definition of Done
 - [ ] Semua AC terpenuhi & lolos test execution oleh QA

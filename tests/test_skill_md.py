@@ -43,3 +43,21 @@ def test_mrtm_story_rules_and_paste_only_new_rows():
     text = body()
     assert 'category coverage' in text and 'MRTM rows' in text
     assert 'paste only the new rows' in text
+
+
+def test_one_outcome_per_ac_and_mrtm_threshold_follow_handbook_24():
+    text = body()
+    ac_row = next(l for l in text.splitlines() if l.startswith('| AC-XX.01 |'))
+    then = ac_row.split('|')[6]
+    assert 'AND' not in then and '<br>' not in then
+    assert 'more than 3 conditions or input variables' in text
+    assert 'logic combinations at most' not in text
+    assert 'Rule AI-02' in text
+
+
+def test_ids_and_scenarios_follow_handbook_24():
+    text = body()
+    assert '| US-XX | AC-XX.01 | <persona> | TRM_' in text
+    assert 'US_XX' not in text and 'AC_01' not in text
+    assert 'Happy:' not in text and 'Skenario starts with its category' not in text
+    assert '| Persona | Aksi yang dilakukan | Hasil nilai bisnis | Prioritas |' in text

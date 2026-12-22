@@ -25,12 +25,12 @@ Use whatever the user provides, in any combination: MoM, a narrative, screenshot
 1. **Collect context.** Fill the four Tahap 1 inputs: feature or module name, business goal, primary persona, key actions. Ask only for what is still missing, one question at a time, each with a recommended answer. Also ask once which language the app's UI text uses if it is not evident; quote UI labels and messages verbatim in that language.
 2. **Check existing stories.** If `docs/ba/us-ac.md` or a pasted list exists, decide whether each key action is already covered by an existing US. If it is, add AC under that US instead of creating a new one. Continue numbering from the highest existing US and AC numbers.
 3. **Vertical slicing.** If a US covers more than 3 CRUD actions or more than 1 sprint, propose a split and wait for the user's agreement.
-4. **Write the US.** Action without "bisa" or "dapat"; business value without "agar" or "untuk". Title in the form verb + object. Validate each US against INVEST and fix failures before writing AC.
-5. **Choose the AC format per US.** Input/output variables at most 3 and logic combinations at most 3: Given/When/Then. Otherwise write one AC whose THEN is `Refer to MRTM Rows: <first TCID> through <last TCID> for comprehensive logic combinations.` and build the MRTM table. That AC uses Skenario `Happy: <rule name> sesuai matriks`, a GIVEN that names the role and page, and a WHEN with the single user action that triggers the rule; the combinations, including the failing and boundary ones, live in the MRTM rows, not in extra narrative AC.
-6. **Write the AC.** At least one Happy, one Negative, and one Boundary or Edge scenario per US; add State and Permission scenarios when relevant. GIVEN names the page. WHEN holds only user actions, never `OR`. THEN is observable and quotes text verbatim. A system result between actions splits the AC.
+4. **Write the US.** Action without "bisa" or "dapat"; business value without "agar" or "untuk". Title in the form verb + object. Set the priority (`Must`, `Should`, `Could`, `Won't`), or `[TBD]` when it has not been agreed. Validate each US against INVEST and fix failures before writing AC.
+5. **Choose the AC format per US.** With 3 or fewer conditions or input variables: Given/When/Then. With more than 3 conditions or input variables, write one AC whose THEN is `Refer to MRTM Rows: <first TCID> through <last TCID> for comprehensive logic combinations.` and build the MRTM table. That AC uses Skenario `<nama aturan> sesuai matriks`, a GIVEN that names the role and page, and a WHEN with the single user action that triggers the rule; the combinations, including the failing and boundary ones, live in the MRTM rows, not in extra narrative AC.
+6. **Write the AC.** At least one Happy, one Negative, and one Boundary or Edge scenario per US; add State and Permission scenarios when relevant. GIVEN names the page. WHEN holds only user actions, never `OR`. THEN holds one observable outcome, quotes text verbatim, and never uses `AND`. When one action has several outcomes, write one AC per outcome with the same GIVEN and WHEN (Rule P3-01). A system result between actions splits the AC.
 7. **Check before handing over.** Fix every violation, then show the result:
    - WHEN contains no system result ("aktif", "terbuka", "muncul", "berubah", "menampilkan", "sistem ...") and no `OR`.
-   - Each AC has exactly one THEN (Rule P3-01).
+   - Each THEN holds exactly one outcome, without `AND` (Rule P3-01).
    - Boundary values and edge cases are explicit (Rule RE-04).
    - Every US has Happy, Negative, and Boundary or Edge scenarios. For a story that uses MRTM, the category coverage is met by the MRTM rows: they must include at least one passing, one failing, and one boundary combination.
    - IDs follow `US-XX`, `AC-XX.YY` (XX is the story number; a split scenario may add a letter, `AC-XX.01a`, as in the guide), `TRM_[MODUL]_XXX`. No ID is used twice.
@@ -44,26 +44,27 @@ One block per story, story first, its AC below. Write it exactly like this so `s
 ```markdown
 ## US-XX: <Judul>
 
-| Persona | Aksi yang dilakukan | Hasil nilai bisnis |
-|---|---|---|
-| <persona> | <aksi> | <nilai bisnis> |
+| Persona | Aksi yang dilakukan | Hasil nilai bisnis | Prioritas |
+|---|---|---|---|
+| <persona> | <aksi> | <nilai bisnis> | Must |
 
 ### Acceptance Criteria US-XX
 
 | AC-ID | Skenario | GIVEN | WHEN | THEN | Status |
 |---|---|---|---|---|---|
-| AC-XX.01 | Happy: <skenario> | Saya seorang <role><br>AND saya berada di halaman "<halaman>" | Saya <aksi><br>AND saya <aksi> | Sistem menampilkan <hasil><br>AND <hasil lain> | Draft |
+| AC-XX.01 | <skenario> | Saya seorang <role><br>AND saya berada di halaman "<halaman>" | Saya <aksi><br>AND saya <aksi> | <satu hasil yang dapat diverifikasi> | Draft |
 
 ### MRTM US-XX
 
 | User Story ID | Acceptance Criteria ID | User | Test Case ID | <Variabel 1> | <Variabel 2> | Kondisi Khusus | HASIL (EXPECTED RESULT) |
 |---|---|---|---|---|---|---|---|
-| US_XX | AC_01 | <persona> | TRM_<MODUL>_001 | <nilai> | [ANY] | [-] | <hasil> |
+| US-XX | AC-XX.01 | <persona> | TRM_<MODUL>_001 | <nilai> | [ANY] | [-] | <hasil> |
 ```
 
-- Skenario starts with its category: `Happy:`, `Negative:`, `Boundary:`, `Edge:`, `State:`, `Permission:`.
+- Skenario is a full descriptive phrase without a category prefix. Check category coverage in step 7 and report it in chat, not in the table.
+- No "Epik" column or heading.
 - Status of every new AC is `Draft`.
-- Separate AND lines inside a cell with `<br>`. Write a literal pipe as `\|`.
+- Separate AND lines inside a GIVEN or WHEN cell with `<br>`. Write a literal pipe as `\|`.
 - Include the MRTM section only when the story uses it.
 - Sentences in Indonesian following the guide's patterns; UI text verbatim in the app's language.
 
@@ -80,5 +81,6 @@ Next step: `ba-grooming` reviews the stories from the business perspective, then
 
 - No AI slop: no filler or hedging; every sentence informs. Use the `stop-slop` skill on prose when unsure.
 - No em-dashes, no double-dashes in prose; dashes only as Markdown syntax.
-- No emoji. Replace the guide's picture markers with the words Happy, Negative, Boundary, Edge, State, Permission.
+- No emoji.
+- Data safety (Rule AI-02): if the input holds personal, financial, or confidential data, remind the user to mask it before continuing, and use neutral sample values in the output.
 - Governance (Rule AI-01, AI-03): every artifact this skill drafts is AI-generated and must be reviewed by the responsible BA before it becomes an official deliverable.

@@ -14,8 +14,9 @@ AC_ID = re.compile(r'^AC-(\d{2,})\.(\d{2,})([a-z])?$')
 TCID = re.compile(r'^TRM_([A-Z0-9]+)_\d{3}$')
 BR = re.compile(r'<br\s*/?>', re.I)
 US_COLS = ['Persona', 'Aksi yang dilakukan', 'Hasil nilai bisnis']
+US_COLS_PRIORITY = US_COLS + ['Prioritas']
 AC_COLS = ['AC-ID', 'Skenario', 'GIVEN', 'WHEN', 'THEN', 'Status']
-US_OUT = ['US-ID', 'Judul', 'Persona', 'Aksi yang dilakukan', 'Hasil nilai bisnis']
+US_OUT = ['US-ID', 'Judul'] + US_COLS_PRIORITY
 AC_OUT = ['AC-ID', 'US-ID', 'Skenario', 'GIVEN', 'WHEN', 'THEN', 'Status']
 PIPE = '\x00'
 
@@ -78,14 +79,15 @@ def parse(text):
         first_line = body[0][0] if body else rows[0][0]
         ac_head, mrtm_head = AC_HEAD.match(heading), MRTM_HEAD.match(heading)
         if heading.startswith('## US-'):
-            if header != US_COLS:
-                raise ParseError(rows[0][0], f'header tabel US harus {US_COLS}')
+            # Tabel lama tanpa kolom Prioritas tetap diterima; nilainya kosong di us.tsv.
+            if header not in (US_COLS, US_COLS_PRIORITY):
+                raise ParseError(rows[0][0], f'header tabel US harus {US_COLS_PRIORITY}')
             if len(body) != 1:
                 raise ParseError(first_line, f'{current[0]} harus punya tepat satu baris US')
             n, r = body[0]
-            if len(r) != len(US_COLS):
-                raise ParseError(n, f'jumlah kolom US {len(r)}, seharusnya {len(US_COLS)}')
-            us.append([current[0], current[2]] + r)
+            if len(r) != len(header):
+                raise ParseError(n, f'jumlah kolom US {len(r)}, seharusnya {len(header)}')
+            us.append([current[0], current[2]] + r + [''] * (len(US_COLS_PRIORITY) - len(r)))
             us_with_row.add(current[0])
         elif ac_head or mrtm_head:
             if current is None:
@@ -121,7 +123,7 @@ def parse(text):
                     if table[0] != header:
                         raise ParseError(rows[0][0], f'MRTM modul {m.group(1)} sudah memakai kolom lain; samakan kolomnya atau pakai modul berbeda')
                     table.append(r)
-        elif header in (US_COLS, AC_COLS) or 'Test Case ID' in header:
+        elif header in (US_COLS, US_COLS_PRIORITY, AC_COLS) or 'Test Case ID' in header:
             raise ParseError(head_line or rows[0][0], f'tabel US/AC/MRTM di bawah judul "{heading}" yang tidak dikenali')
     for n, (us_id, _, _) in us_heads.items():
         if us_id not in us_with_row:
