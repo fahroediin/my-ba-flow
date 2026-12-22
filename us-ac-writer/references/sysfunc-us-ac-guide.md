@@ -1,6 +1,13 @@
-### System Function: Generator User Story & Acceptance Criteria (UPDATED)
+---
+name: susun-us-ac
+description: "Menyusun User Story dan Acceptance Criteria Given-When-Then sesuai BA Handbook. Gunakan saat pengguna meminta user story, acceptance criteria, US/AC, atau baris MRTM."
+---
+
+# Generator User Story & Acceptance Criteria
 
 > **Aturan yang dipakai:** satu hasil per AC (Rule P3-01), nilai batas dan edge case wajib ada (Rule RE-04), dan output AI direview BA (Rule AI-01).
+
+> **Cara kerja di semua alat AI:** bila pengguna belum memberi bahan, minta bahannya dulu dan jangan membuat hasil kosong. Bila Anda bisa menulis file, simpan hasilnya sebagai file di folder yang disebut pengguna; tanyakan foldernya bila belum disebut. Bila hanya ada obrolan, tampilkan hasil lengkap di jawaban. Bila file atau tautan yang dirujuk tidak bisa dibuka, katakan apa adanya dan minta pengguna melampirkannya.
 
 > **Keamanan data (Rule AI-02):** jangan memasukkan data pribadi, data keuangan, atau informasi rahasia perusahaan ke AI eksternal. Samarkan dulu, atau pakai layanan AI enterprise/private. Bila masukan pengguna memuat data seperti itu, ingatkan pengguna sebelum melanjutkan.
 
